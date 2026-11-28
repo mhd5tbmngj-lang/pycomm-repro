@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pycomm-repro"
+version = "0.1.0"
+description = "From-scratch digital communication physical layer implemented in pure numpy"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["pycomm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
