@@ -1,5 +1,9 @@
 # pycomm-repro
 
+[![tests](https://github.com/mhd5tbmngj-lang/pycomm-repro/actions/workflows/tests.yml/badge.svg)](https://github.com/mhd5tbmngj-lang/pycomm-repro/actions/workflows/tests.yml)
+[![python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![coverage](https://img.shields.io/badge/coverage-94%25-brightgreen)](#测试与覆盖率)
+
 一个**纯 numpy** 实现的数字通信物理层工具箱：调制、信道、同步、FEC、OFDM，全部从零写，不依赖 `komm`、`scikit-dsp-comm` 或任何通信库。
 
 ## 它和 pyComm 的关系
