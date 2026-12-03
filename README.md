@@ -6,6 +6,8 @@
 
 一个**纯 numpy** 实现的数字通信物理层工具箱：调制、信道、同步、FEC、OFDM，全部从零写，不依赖 `komm`、`scikit-dsp-comm` 或任何通信库。
 
+同一套链路另有一份 [C 实现](c/README.md)：同样的算法，用来验证两版 BER 一致，并量出真实的速度差距。
+
 ## 它和 pyComm 的关系
 
 [pyComm](https://github.com/pdadial/pyComm) 是格拉斯哥大学数字通信课的课程项目（BPSK/QPSK/QAM + BCH + 卷积码 + Costas 环），但它把绝大部分工作交给了 `komm` 库——每个脚本其实只是几行调用。
@@ -206,7 +208,22 @@ pycomm/
   sync/diffcoding.py DPSK / 差分比特
 scripts/             六个演示与出图脚本
 tests/               86 个测试
+c/                   同一链路的 C 实现（CMake，4 个 CTest 测试）
 ```
+
+## C 实现
+
+`c/` 目录是同一套链路核心的 C 移植（调制解调、AWGN、Viterbi 硬/软判决、Costas 环），用 CMake 构建，4 个 CTest 测试。
+
+两版在同样条件下跑 200 万比特：
+
+| 场景 | C BER | Python BER |
+|---|---|---|
+| BPSK 4 dB | 1.2569e-2 | 1.2584e-2 |
+| QPSK 4 dB | 1.2647e-2 | 1.2676e-2 |
+| 16-QAM 10 dB | 1.7425e-3 | 1.7610e-3 |
+
+速度上，调制解调 C 只快 2–6 倍（numpy 向量化并不慢），但**卷积码软判决快约 94 倍**——Python 版逐状态循环的代价在这里暴露得最清楚。细节见 [c/README.md](c/README.md)。
 
 ## 测试与覆盖率
 

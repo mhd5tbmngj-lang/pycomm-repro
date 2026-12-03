@@ -7,3 +7,6 @@ __pycache__/
 .coverage
 .vscode/
 .idea/
+c/build/
+c/build-cmake/
+c/*.pdb

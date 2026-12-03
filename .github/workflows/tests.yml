@@ -24,3 +24,14 @@ jobs:
         run: |
           python -m coverage run -m pytest -q
           python -m coverage report --include="pycomm/*"
+
+  c-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S c -B c/build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build c/build -j
+      - name: Test
+        run: ctest --test-dir c/build --output-on-failure
